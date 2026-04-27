@@ -1,0 +1,16 @@
+#!/bin/bash
+# Este programa é um teste de função no shell
+
+lista_diretorio() {
+   ls $1
+   echo "A listagem de $1 foi executada!"
+}
+
+. biblioteca_funcoes
+
+for dir in $1 $2 $3 $4 $5 $6 $7 $8 $9; do
+  # lista_diretorio $dir
+  funcao1 $dir
+  funcao2 $dir
+done
+# teste_funcao /bin /sbin /usr /tmp
