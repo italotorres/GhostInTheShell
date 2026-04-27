@@ -1,0 +1,32 @@
+#!/bin/bash
+
+#######################################
+#
+# instala_executa.sh - Script de Exemplo do Curso:
+# https://school.linuxtips.io/
+# Autor: Italo Torres (italotorres3@gmail.com)
+# Data Criação:7/04/2026
+#
+# DescriçãoScript de instalacao de pacotes
+# 
+# .
+# Exemplo de uso: ./instala_executa.sh
+#
+#
+#
+################################################
+
+if [ -z "$1" ]; then
+         echo "Necessario especificar um nome de pacote para ser instalado"
+         exit1
+fi
+if [ "$(whoami)" != "root" ]; then
+         echo "Necessario usuario root para instalar o pacote $1"
+         exit 2
+fi
+
+apt update && \
+apt -y --no-install-recommends install $1 && \
+echo "$1 instalado com sucesso"
+
+exit 0

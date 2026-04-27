@@ -1,0 +1,31 @@
+#!/bin/bash
+#ls -la --color=auto
+
+echo -n "Entre com o nome do usu√rio para verifica√√£: "
+read USUARIO
+
+
+if [ "$USER" != "$USUARIO" ]; then
+   echo "Nao esta rodando como $USUARIO"
+   exit 1
+fi
+
+
+if [ ! -d "/tmp/copia" ]; then
+   mkdir /tmp/copia
+fi
+
+for VAR in $(seq 1 15); do
+	if [ -d "/tmp/copia/dir$VAR" ]; then
+		echo "Diretorio /tmp/copia/dir$VAR, ignorando"
+	else
+	echo " numero $VAR"
+	mkdir /tmp/copia/dir$VAR
+	fi
+done
+
+if [ ! -f "/tmp/copia/ls" ]; then
+   cp /bin/ls /tmp/copia
+fi
+
+exit 0

@@ -1,0 +1,9 @@
+funcao1() {
+	echo "Oi, voce chamaou a funcao1, com o arqumento $1, o que pode \ lhe ser util?"
+
+}
+
+funcao2() {
+	echo "Ei, sou a funcao2, chamada com o argumento $1, o que vamos fazer?"
+
+}
